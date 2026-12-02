@@ -7,7 +7,7 @@ var FORM_URL = "https://forms.gle/cuHGMawKNcEzkwwn8";
 var VIDEOS = [
   {
     titulo: "Mente en Alerta",
-    link: "https://drive.google.com/file/d/1j70E9r7KGvUM4nS2W0pF90HYVbluDAwE/view",
+    link: "https://drive.google.com/file/d/17iQHv_2g2c5FloE5UDGhsmMiuu9fw-f4/view?usp=sharing",
     vertical: false
   },
   {
