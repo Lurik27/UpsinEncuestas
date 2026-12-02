@@ -1,0 +1,59 @@
+:root{--bg:#FFFFFF;--ink:#111111;--mute:#56627A;--line:#D3D9E6;--num:#3B4BC8;--green:#1FA855;--red:#E02424;--linea:rgba(47,75,255,.16);--linea2:rgba(47,75,255,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--ink:#EAEFFB;--mute:#9AA8C7;--line:#2B3856;--num:#8EA0FF;--green:#4BD98A;--red:#FF6B6B;--linea:rgba(124,147,255,.22);--linea2:rgba(124,147,255,.10);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1424;--ink:#EAEFFB;--mute:#9AA8C7;--line:#2B3856;--num:#8EA0FF;--green:#4BD98A;--red:#FF6B6B;--linea:rgba(124,147,255,.22);--linea2:rgba(124,147,255,.10);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);background-color:var(--bg);
+background-image:
+ repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--linea) 31px,var(--linea) 32px),
+ repeating-linear-gradient(to right,transparent 0,transparent 159px,var(--linea2) 159px,var(--linea2) 160px);
+background-attachment:fixed;min-height:100vh;font:400 16px/1.5 "Public Sans",system-ui,sans-serif}
+button{font-family:inherit}
+button:focus-visible{outline:3px solid var(--num);outline-offset:3px}
+
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 56px}
+header{text-align:center}
+h1{font:700 clamp(22px,4vw,34px) "Bricolage Grotesque",Georgia,serif;margin:0;letter-spacing:.01em}
+.sub{font:700 clamp(18px,2.6vw,24px) "Bricolage Grotesque",Georgia,serif;margin:18px 0 0}
+
+/* dos videos verticales lado a lado */
+.stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,5vw,64px);margin:28px auto 0;max-width:680px}
+.video h2{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font:600 clamp(14px,2vw,17px) "Public Sans",sans-serif;border-bottom:1px solid var(--line);padding-bottom:4px}
+.num{font:700 clamp(18px,2.6vw,24px) "Bricolage Grotesque",serif;color:var(--num)}
+
+/* cuadro vertical (9:16) de cada video */
+.box{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:9/16;background:var(--bg);color:var(--green);border:4px solid var(--ink);border-radius:0;cursor:pointer;padding:0;overflow:hidden}
+.box:hover{background:rgba(31,168,85,.08)}
+.lbl{font:700 clamp(18px,3vw,26px)/1.15 "Public Sans",sans-serif;text-align:center}
+.play{position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:50%;border:3px solid var(--green)}
+.play::after{content:"";position:absolute;left:11px;top:6px;border-left:12px solid var(--green);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.seen{position:absolute;right:10px;bottom:8px;font:600 14px "Public Sans",sans-serif}
+
+/* votación */
+.vote{display:flex;flex-direction:column;align-items:center;margin-top:48px}
+.once{font:700 18px "Public Sans",sans-serif;margin:10px 0 0}
+.status{min-height:1.5em;margin:6px 0 0;color:var(--mute);font-size:14px;text-align:center}
+
+/* ventana emergente vertical por defecto */
+dialog{border:0;border-radius:12px;padding:0;width:min(420px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,30,.65)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dh strong{font:700 18px "Bricolage Grotesque",serif}
+.close{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+dialog iframe{width:100%;height:min(78vh,calc(min(420px,94vw)*1.7778));border:0;display:block;background:#000}
+
+@media (max-width:560px){.stage{grid-template-columns:1fr;gap:28px}.box{max-width:300px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.tema{margin:10px 0 0;font:700 clamp(20px,3vw,28px) "Bricolage Grotesque",Georgia,serif;color:var(--num);letter-spacing:.04em}
+.votebtn{font:700 clamp(18px,2.6vw,24px) "Bricolage Grotesque",Georgia,serif;letter-spacing:.06em;color:var(--ink);background:var(--bg);border:4px solid var(--red);padding:10px 56px;cursor:pointer}
+.votebtn:hover:not(:disabled){background:var(--red);color:#fff}
+.votebtn:disabled{opacity:.45;cursor:not-allowed}
+
+/* miniatura del video */
+.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.box.has-thumb .lbl{display:none}
+.box.has-thumb .play{top:50%;left:50%;width:64px;height:64px;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);border-color:#fff;z-index:1}
+.box.has-thumb .play::after{left:22px;top:12px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.box.has-thumb .seen{z-index:1;background:rgba(0,0,0,.7);color:#fff;padding:2px 8px;border-radius:4px}
