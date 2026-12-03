@@ -46,4 +46,61 @@
   }
 
   function refresh() {
-    var both = state.watched[0]
+    var both = state.watched[0] && state.watched[1];
+    [0, 1].forEach(function (i) { $("s" + (i + 1)).hidden = !state.watched[i]; });
+    votebtn.disabled = !both;
+    status.textContent = both ? "" : "Mira los dos videos para habilitar la votación.";
+  }
+
+  function openDialog(title, url, vertical) {
+    dt.textContent = title;
+    dframe.src = url;
+    dlg.classList.toggle("vert", vertical);
+    if (!dlg.open) dlg.showModal();
+  }
+  function closeDialog() { if (dlg.open) dlg.close(); dframe.src = "about:blank"; }
+
+  [0, 1].forEach(function (i) {
+    var v = VIDEOS[i];
+    var box = $("b" + (i + 1));
+    $("t" + (i + 1)).textContent = v.titulo;
+
+    var t = thumbUrl(v);
+    if (t) {
+      var img = new Image();
+      img.className = "thumb";
+      img.alt = "";
+      img.onload = function () { box.classList.add("has-thumb"); };
+      img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+      img.src = t;
+      box.insertBefore(img, box.firstChild);
+    }
+
+    box.onclick = function () {
+      state.watched[i] = true; save(); refresh();
+
+      var url = embedUrl(v.link);
+      var esRed = /instagram\.com|tiktok\.com/.test(v.link);
+      var esMovil = window.matchMedia("(max-width:700px)").matches;
+
+      // Instagram y TikTok suelen no cargar dentro de la ventana en celular
+      if (url && !(esMovil && esRed)) {
+        openDialog("Video " + (i + 1) + (v.titulo ? " · " + v.titulo : ""), url, !!v.vertical);
+      } else {
+        window.open(v.link, "_blank", "noopener");
+      }
+    };
+  });
+
+  votebtn.onclick = function () {
+    // El límite de 1 voto lo pone el formulario de Google (cuenta de Google + 1 respuesta).
+    // Si el enlace es un formulario incrustable (embedded=true) se abre en la ventana; si es forms.gle, en pestaña nueva.
+    if (FORM_URL.indexOf("embedded=true") > -1) openDialog("Votación · " + (typeof TEMA_TITULO !== "undefined" ? TEMA_TITULO : ""), FORM_URL, true);
+    else window.open(FORM_URL, "_blank", "noopener");
+  };
+
+  $("dclose").onclick = closeDialog;
+  dlg.addEventListener("cancel", function () { dframe.src = "about:blank"; });
+
+  refresh();
+})();
