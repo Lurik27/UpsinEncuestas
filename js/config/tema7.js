@@ -7,7 +7,7 @@ var FORM_URL = "https://forms.gle/AP67bpiSpwgTRtHX9";
 var VIDEOS = [
   {
     titulo: "Datos en juego",
-    link: "https://www.tiktok.com/@zubuharchive/video/7713767932798569749?_r=1&_t=ZS-9BuN67n91Gy",
+    link: "",
     miniatura: "img/tema7-v1.png",
     vertical: true
   },
