@@ -43,8 +43,20 @@ dialog::backdrop{background:rgba(10,15,30,.65)}
 .close{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
 dialog iframe{width:100%;height:min(78vh,calc(min(420px,94vw)*1.7778));border:0;display:block;background:#000}
 
-@media (max-width:560px){.stage{grid-template-columns:1fr;gap:28px}.box{max-width:300px;margin:0 auto}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media (max-width:560px){
+  .wrap{padding:16px 10px 40px}
+  .stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+  .video h2{gap:6px;font-size:13px;line-height:1.2;align-items:flex-start}
+  .num{font-size:18px}
+  .box{border-width:3px}
+  .lbl{font-size:16px}
+  .play{top:8px;left:8px;width:26px;height:26px;border-width:2px}
+  .play::after{left:8px;top:4px;border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
+  .seen{right:6px;bottom:6px;font-size:12px}
+  .box.has-thumb .play{width:48px;height:48px}
+  .box.has-thumb .play::after{left:16px;top:9px;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+  .votebtn{padding:10px 40px}
+}@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .tema{margin:10px 0 0;font:700 clamp(20px,3vw,28px) "Bricolage Grotesque",Georgia,serif;color:var(--num);letter-spacing:.04em}
 .votebtn{font:700 clamp(18px,2.6vw,24px) "Bricolage Grotesque",Georgia,serif;letter-spacing:.06em;color:var(--ink);background:var(--bg);border:4px solid var(--red);padding:10px 56px;cursor:pointer}
