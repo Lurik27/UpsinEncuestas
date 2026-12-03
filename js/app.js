@@ -1,7 +1,10 @@
 (function () {
   var KEY = "votacion_upsin_tema" + (typeof TEMA_ID !== "undefined" ? TEMA_ID : "1");
-  var state = { watched: [true, true], voted: true };
-  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.watched) state = s; } catch (e) {}
+  var state = { watched: [false, false] };
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s && s.watched) state = { watched: s.watched };   // se ignora cualquier "voted" guardado antes
+  } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -38,60 +41,9 @@
     var d = driveId(v.link);
     if (d) return "https://drive.google.com/thumbnail?id=" + d + "&sz=w800";
     var y = youtubeId(v.link);
-    if (y) return "https://img.youtube.com/vi/" + y + "/hqdefault.png";
+    if (y) return "https://img.youtube.com/vi/" + y + "/hqdefault.jpg";
     return null;
   }
 
   function refresh() {
-    var both = state.watched[0] && state.watched[1];
-    [0, 1].forEach(function (i) { $("s" + (i + 1)).hidden = !state.watched[i]; });
-    votebtn.disabled = !both || state.voted;
-    status.textContent = state.voted ? "Ya registraste tu voto en este dispositivo. ¡Gracias!"
-      : both ? "" : "Mira los dos videos para habilitar la votación.";
-  }
-
-  function openDialog(title, url, vertical) {
-    dt.textContent = title;
-    dframe.src = url;
-    dlg.classList.toggle("vert", vertical);
-    if (!dlg.open) dlg.showModal();
-  }
-  function closeDialog() { if (dlg.open) dlg.close(); dframe.src = "about:blank"; }
-
-  [0, 1].forEach(function (i) {
-    var v = VIDEOS[i];
-    var box = $("b" + (i + 1));
-    $("t" + (i + 1)).textContent = v.titulo;
-
-    var t = thumbUrl(v);
-    if (t) {
-      var img = new Image();
-      img.className = "thumb";
-      img.alt = "";
-      img.onload = function () { box.classList.add("has-thumb"); };
-      img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
-      img.src = t;
-      box.insertBefore(img, box.firstChild);
-    }
-
-    box.onclick = function () {
-      state.watched[i] = true; save(); refresh();
-      var url = embedUrl(v.link);
-      if (url) openDialog("Video " + (i + 1) + (v.titulo ? " · " + v.titulo : ""), url, !!v.vertical);
-      else window.open(v.link, "_blank", "noopener");
-    };
-  });
-
-  votebtn.onclick = function () {
-    if (state.voted) return;
-    state.voted = true; save(); refresh();
-    // Si el enlace es un formulario incrustable (embedded=true) se abre en la ventana; si es forms.gle, en pestaña nueva.
-    if (FORM_URL.indexOf("embedded=true") > -1) openDialog("Votación · " + (typeof TEMA_TITULO !== "undefined" ? TEMA_TITULO : ""), FORM_URL, true);
-    else window.open(FORM_URL, "_blank", "noopener");
-  };
-
-  $("dclose").onclick = closeDialog;
-  dlg.addEventListener("cancel", function () { dframe.src = "about:blank"; });
-
-  refresh();
-})();
+    var both = state.watched[0]
