@@ -8,7 +8,7 @@ var VIDEOS = [
   {
     titulo: "Camino hacia el futuro",
     link: "https://vt.tiktok.com/ZSsVYkmmT/",
-    miniatura:  "tema8-v1.png",
+    miniatura:  "img/tema8-v1.png",
     vertical: true
   },
   {
