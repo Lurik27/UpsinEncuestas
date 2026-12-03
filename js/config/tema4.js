@@ -8,11 +8,12 @@ var VIDEOS = [
   {
     titulo: "No es copiar y pegar",
     link: "https://www.instagram.com/reel/DgUHluQNybB/?lqvp=MTFmZHRkZmNzODc5aQ==",
-    vertical: true
+    miniatura: "img/tema4-v1.png",
+    vertical: false
   },
   {
     titulo: "Conciencia Generativa",
     link: "https://drive.google.com/file/d/1L4Dw3uX9j5emcrR5zZXId_2QISXs-Vwv/view?usp=drive_link",
-    vertical: false
+    vertical: true
   }
 ];

@@ -7,12 +7,14 @@ var FORM_URL = "https://forms.gle/AP67bpiSpwgTRtHX9";
 var VIDEOS = [
   {
     titulo: "Datos en juego",
-    link: "https://www.tiktok.com/@zubuharchive/video/7713767932798569749?is_from_webapp=1&sender_device=pc",
+    link: "",
+    miniatura: "img/tema7-v1.png",
     vertical: true
   },
   {
     titulo: "Robo de datos personales",
     link: "https://www.youtube.com/shorts/U4Bjj8wjuH0",
+    miniatura: "img/tema7-v2.png",
     vertical: true
   }
 ];

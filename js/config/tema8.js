@@ -8,11 +8,11 @@ var VIDEOS = [
   {
     titulo: "Camino hacia el futuro",
     link: "https://drive.google.com/file/d/17V1XEgcC2FQD5jZt_UEItuuFnNvLMGYe/view",
-    vertical: false
+    vertical: true
   },
   {
     titulo: "Código Evolución",
-    link: "https://vt.tiktok.com/ZSsPE9Ju7/",
+    link: "https://drive.google.com/file/d/1v1X3o4-51cH6tlAyGrLdi0AzmR8Hln4_/view?usp=sharing",
     vertical: true
   }
 ];

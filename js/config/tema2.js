@@ -8,11 +8,13 @@ var VIDEOS = [
   {
     titulo: "Clic consciente",
     link: "https://www.instagram.com/reel/DgTtNt4gXS9/?lqvp=ZXB3d3RvZzlxeHU2",
+    miniatura: "img/tema2-v1.png",
     vertical: true
   },
   {
     titulo: "CiberConsciente",
     link: "https://www.instagram.com/reel/DgX_B-Xhu0m/?knvt=ank2cTVkb2N1M2Fh",
+    miniatura: "img/tema2-v2.png",
     vertical: true
   }
 ];

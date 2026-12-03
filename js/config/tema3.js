@@ -8,11 +8,12 @@ var VIDEOS = [
   {
     titulo: "Mente en Alerta",
     link: "https://drive.google.com/file/d/17iQHv_2g2c5FloE5UDGhsmMiuu9fw-f4/view?usp=sharing",
-    vertical: false
+    vertical: true
   },
   {
     titulo: "Pausa, Piensa y Verifica",
     link: "https://www.youtube.com/shorts/4kmhxjUZ60k",
+    miniatura: "img/tema3-v2.png",
     vertical: true
   }
 ];

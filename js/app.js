@@ -1,6 +1,6 @@
 (function () {
   var KEY = "votacion_upsin_tema" + (typeof TEMA_ID !== "undefined" ? TEMA_ID : "1");
-  var state = { watched: [false, false], voted: false };
+  var state = { watched: [true, true], voted: true };
   try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.watched) state = s; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -38,7 +38,7 @@
     var d = driveId(v.link);
     if (d) return "https://drive.google.com/thumbnail?id=" + d + "&sz=w800";
     var y = youtubeId(v.link);
-    if (y) return "https://img.youtube.com/vi/" + y + "/hqdefault.jpg";
+    if (y) return "https://img.youtube.com/vi/" + y + "/hqdefault.png";
     return null;
   }
 
@@ -86,7 +86,7 @@
     if (state.voted) return;
     state.voted = true; save(); refresh();
     // Si el enlace es un formulario incrustable (embedded=true) se abre en la ventana; si es forms.gle, en pestaña nueva.
-    if (FORM_URL.indexOf("embedded=true") > -1) openDialog("Votación · " + (typeof TEMA_TITULO !== "undefined" ? TEMA_TITULO : ""), FORM_URL, false);
+    if (FORM_URL.indexOf("embedded=true") > -1) openDialog("Votación · " + (typeof TEMA_TITULO !== "undefined" ? TEMA_TITULO : ""), FORM_URL, true);
     else window.open(FORM_URL, "_blank", "noopener");
   };
 

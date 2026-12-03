@@ -8,11 +8,12 @@ var VIDEOS = [
   {
     titulo: "Pausa y Verifica",
     link: "https://www.instagram.com/reel/DgVstWiyJFI/?evlk=MW82bnNqdjA2dGlhMQ==",
+    miniatura: "img/tema6-v1.png",
     vertical: true
   },
   {
     titulo: "¿Real o Artificial?",
-    link: "https://vt.tiktok.com/ZSs56mBpN/", // Enlace en Excel cortado: om_webapp=1&sender_device=pc&web_id=7694166758349309446
+    link: "https://drive.google.com/file/d/1euecvRCs6K-qTPXwgmQVLjSd5nIwU-DD/view?usp=sharing",
     vertical: true
   }
 ];

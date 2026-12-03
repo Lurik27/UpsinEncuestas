@@ -7,12 +7,12 @@ var FORM_URL = "https://forms.gle/ckLPw6LSi2cHiD4n8";
 var VIDEOS = [
   {
     titulo: "Tu Huella, Tu Futuro",
-    link: "https://vt.tiktok.com/ZSsykFtqm/",
+    link: "https://drive.google.com/file/d/1euecvRCs6K-qTPXwgmQVLjSd5nIwU-DD/view?usp=sharing",
     vertical: true
   },
   {
     titulo: "Tu Huella, Tu Historia",
-    link: "https://vt.tiktok.com/ZSs5fRHfH/",
+    link: "https://drive.google.com/file/d/1DjlgXfQrOowTKIiWzlI7B11H_tqfuWoV/view?usp=sharing",
     vertical: true
   }
 ];
