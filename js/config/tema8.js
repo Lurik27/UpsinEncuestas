@@ -7,7 +7,7 @@ var FORM_URL = "https://forms.gle/mFfHRUsvpFwsdzP58";
 var VIDEOS = [
   {
     titulo: "Camino hacia el futuro",
-    link: "https://vt.tiktok.com/ZSsVYkmmT/",
+    link: "https://www.tiktok.com/@humanos.del.futuro/video/7713651823671856392?_r=1&_t=ZS-9BuOjQbM9EC",
     miniatura:  "img/tema8-v1.png",
     vertical: true
   },
