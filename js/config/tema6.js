@@ -13,7 +13,8 @@ var VIDEOS = [
   },
   {
     titulo: "¿Real o Artificial?",
-    link: "https://drive.google.com/file/d/1euecvRCs6K-qTPXwgmQVLjSd5nIwU-DD/view?usp=sharing",
+    link: "videos/tema6-v2",
+    miniatura: "img(tema6-pv2",
     vertical: true
   }
 ];
