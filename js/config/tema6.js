@@ -13,8 +13,8 @@ var VIDEOS = [
   },
   {
     titulo: "¿Real o Artificial?",
-    link: "videos/tema6-v2",
-    miniatura: "img(tema6-pv2",
+    link: "videos/tema6-v2.mp4",
+    miniatura: "img(tema6-pv2.png",
     vertical: true
   }
 ];
